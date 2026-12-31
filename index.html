@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101d35"><meta name="description" content="Your personal AI and software engineering study tracker.">
+  <title>Northstar — AI Study Tracker</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Northstar home"><span class="brand-mark">N</span><span>northstar<small>YOUR LEARNING OS</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="today"><span>◷</span> Today</button>
+        <button class="nav-item" data-page="plan"><span>▦</span> Full plan</button>
+        <button class="nav-item" data-page="progress"><span>◒</span> Progress</button>
+        <button class="nav-item" data-page="reviews"><span>↻</span> Revision queue <b class="nav-count" id="review-count">0</b></button>
+        <button class="nav-item" data-page="missed"><span>↗</span> Missed tasks</button>
+        <button class="nav-item" data-page="news"><span>✳</span> AI updates</button>
+        <button class="nav-item" data-page="projects"><span>⌘</span> Projects</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-progress"><div class="mini-head"><span>Journey progress</span><strong id="side-percent">0%</strong></div><div class="progress-track"><i id="side-bar"></i></div><small id="side-count">0 of 121 completed</small></div>
+        <button class="nav-item" data-page="settings"><span>⚙</span> Settings & backup</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+        <div><div class="eyebrow" id="today-date"></div><h1 id="page-title">Today</h1></div>
+        <div class="top-actions"><span class="streak-pill">🔥 <b id="top-streak">0</b> day streak</span><button class="icon-btn" id="theme-toggle" aria-label="Toggle theme">☾</button></div>
+      </header>
+
+      <section class="page active" id="page-today">
+        <div class="welcome-row"><div><div class="eyebrow teal">YOUR NEXT STEP</div><h2>Small steps. Serious skills.</h2><p class="muted">Keep showing up. Your future self is taking notes.</p></div><div class="date-chip" id="today-chip"></div></div>
+        <div class="today-layout">
+          <article class="panel today-card">
+            <div class="panel-top"><span class="section-kicker">TODAY'S TASK</span><span class="focus-tag" id="today-focus">—</span></div>
+            <div id="today-task-content"></div>
+            <div class="today-footer"><label class="check-control big-check"><input type="checkbox" id="today-done"><span class="custom-check"></span><span>Mark as completed</span></label><span class="muted small" id="today-status"></span></div>
+          </article>
+          <article class="panel quote-card"><div class="quote-icon">✦</div><div class="section-kicker">THE BIG PICTURE</div><h3>Learn it.<br>Build it.<br><em>Ship it.</em></h3><p>You're building toward AI product and AI app developer roles, one practical day at a time.</p><div class="quote-line"></div><small>MME → AI / SOFTWARE</small></article>
+        </div>
+        <div class="section-heading"><div><div class="section-kicker">COMING UP</div><h2>Next three tasks</h2></div><button class="text-btn" data-goto="plan">View full plan ↗</button></div>
+        <div class="upcoming-list" id="upcoming-list"></div>
+      </section>
+
+      <section class="page" id="page-plan">
+        <div class="page-intro"><div><div class="eyebrow teal">THE ROADMAP</div><h2>121 days of momentum.</h2><p class="muted">Your original daily plan, preserved in order. Check off each task as you go.</p></div><div class="stat-chip"><b>121</b><span>planned days</span></div></div>
+        <div class="filters panel"><label class="search-wrap">⌕ <input id="plan-search" type="search" placeholder="Search tasks or topics…"></label><select id="week-filter" aria-label="Filter by week"><option value="all">All weeks</option></select><select id="focus-filter" aria-label="Filter by focus"><option value="all">All focus areas</option></select><button class="subtle-btn" id="clear-filters">Reset</button></div>
+        <div class="plan-summary"><span id="plan-result-count">121 tasks</span><span class="muted">Tap a task to add notes and links</span></div>
+        <div class="task-table-wrap panel"><table class="task-table"><thead><tr><th>Date</th><th>Task</th><th>Done</th><th>Focus</th></tr></thead><tbody id="plan-body"></tbody></table></div>
+      </section>
+
+      <section class="page" id="page-progress">
+        <div class="page-intro"><div><div class="eyebrow teal">YOUR MOMENTUM</div><h2>Progress you can see.</h2><p class="muted">Every checked box is a step forward.</p></div></div>
+        <div class="stats-grid"><article class="panel stat-card"><span class="stat-label">OVERALL COMPLETE</span><strong id="overall-number">0%</strong><div class="progress-track"><i id="overall-bar"></i></div><small id="overall-detail">0 of 121 tasks</small></article><article class="panel stat-card"><span class="stat-label">CURRENT STREAK</span><strong id="streak-number">0 <small>days</small></strong><div class="stat-emoji">🔥</div><small>Consecutive completed days</small></article><article class="panel stat-card"><span class="stat-label">TASKS LEFT</span><strong id="remaining-number">121</strong><div class="stat-emoji">◎</div><small>One task at a time</small></article></div>
+        <article class="panel section-panel"><div class="panel-heading"><div><div class="section-kicker">FOCUS AREAS</div><h3>Progress by focus</h3></div></div><div id="focus-progress"></div></article>
+        <article class="panel section-panel"><div class="panel-heading"><div><div class="section-kicker">CONSISTENCY</div><h3>Activity calendar</h3></div><span class="muted small">Completed tasks per day</span></div><div class="heatmap-scroll"><div class="heatmap" id="heatmap"></div></div><div class="heat-legend"><span>Less</span><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><span>More</span></div></article>
+      </section>
+
+      <section class="page" id="page-reviews">
+        <div class="page-intro"><div><div class="eyebrow teal">SPACED REPETITION</div><h2>Make it stick.</h2><p class="muted">Reviews are created when you complete a task: +1, +3, +7 and +21 days. Maximum three reviews are scheduled per day.</p></div><div class="stat-chip"><b id="review-total">0</b><span>in queue</span></div></div>
+        <div id="review-list" class="review-list"></div>
+      </section>
+
+      <section class="page" id="page-missed">
+        <div class="page-intro"><div><div class="eyebrow amber">RESET, DON'T RUSH</div><h2>Missed is not failed.</h2><p class="muted">Move an unfinished task to a quieter day. Rescheduling is capped at three moved tasks per day.</p></div></div>
+        <div class="panel section-panel"><div id="missed-list"></div></div>
+      </section>
+
+      <section class="page" id="page-news">
+        <div class="page-intro"><div><div class="eyebrow teal">THE AI RADAR</div><h2>What's happening in AI.</h2><p class="muted">Recent stories from Hacker News, via the free Algolia search API.</p></div><button class="primary-btn" id="refresh-news">↻ Refresh</button></div>
+        <div id="news-state" class="news-state">Loading recent AI stories…</div><div id="news-list" class="news-list"></div>
+      </section>
+
+      <section class="page" id="page-projects">
+        <div class="page-intro"><div><div class="eyebrow teal">SHOW YOUR WORK</div><h2>Built, not just studied.</h2><p class="muted">Keep your portfolio links in one place. Add a GitHub repo and a live demo when ready.</p></div><button class="primary-btn" id="add-project">＋ Add project</button></div>
+        <div id="project-list" class="project-grid"></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-intro"><div><div class="eyebrow teal">YOUR DATA, YOUR DEVICE</div><h2>Settings & backup.</h2><p class="muted">Your progress stays in this browser unless you export it.</p></div></div>
+        <div class="settings-grid"><article class="panel section-panel"><div class="section-kicker">BACKUP & RESTORE</div><h3>Keep your progress safe.</h3><p class="muted">Export tasks, notes, revisions, projects and settings to a JSON file. Import it later on this or another device.</p><div class="button-row"><button class="primary-btn" id="export-btn">↓ Export backup</button><label class="secondary-btn file-label">↑ Import backup<input type="file" id="import-file" accept=".json,application/json" hidden></label></div><p class="small muted" id="backup-message"></p></article>
+        <article class="panel section-panel"><div class="section-kicker">EXAM MODE</div><h3>Pause the roadmap.</h3><p class="muted">Enter the number of days you need. All future plan dates and pending review dates will shift forward by that many days.</p><label class="field-label" for="pause-days">Pause for (days)</label><input class="text-input" type="number" id="pause-days" min="1" max="90" value="7"><button class="primary-btn" id="pause-btn">Pause and shift plan</button><p class="small muted" id="pause-message"></p></article>
+        <article class="panel section-panel"><div class="section-kicker">APPEARANCE</div><h3>Choose your atmosphere.</h3><p class="muted">Switch between a bright workspace and a calm dark setup.</p><div class="button-row"><button class="secondary-btn" data-theme="light">☀ Light</button><button class="secondary-btn" data-theme="dark">☾ Dark</button></div></article></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="task-dialog" class="modal"><form method="dialog"><button class="modal-close" aria-label="Close">×</button></form><div class="section-kicker">TASK DETAILS</div><h2 id="dialog-task-title"></h2><p class="muted" id="dialog-task-meta"></p><label class="field-label" for="task-notes">Notes</label><textarea id="task-notes" rows="5" placeholder="What did you learn? What should you remember?"></textarea><label class="field-label" for="task-link">Useful link</label><input id="task-link" class="text-input" type="url" placeholder="https://…"><div class="modal-actions"><button class="secondary-btn" id="dialog-cancel">Close</button><button class="primary-btn" id="save-task-details">Save notes</button></div></dialog>
+  <dialog id="project-dialog" class="modal"><form method="dialog"><button class="modal-close" aria-label="Close">×</button></form><div class="section-kicker">PORTFOLIO</div><h2>Add a project</h2><label class="field-label" for="project-name">Project name</label><input id="project-name" class="text-input" placeholder="e.g. NITW Academic AI Assistant"><label class="field-label" for="project-desc">Short description</label><textarea id="project-desc" rows="3" placeholder="What does it do?"></textarea><label class="field-label" for="project-github">GitHub URL</label><input id="project-github" class="text-input" type="url" placeholder="https://github.com/…"><label class="field-label" for="project-demo">Demo URL</label><input id="project-demo" class="text-input" type="url" placeholder="https://…"><div class="modal-actions"><button class="secondary-btn" id="project-cancel">Cancel</button><button class="primary-btn" id="save-project">Save project</button></div></dialog>
+  <script src="data.js"></script><script src="app.js"></script>
+</body></html>
