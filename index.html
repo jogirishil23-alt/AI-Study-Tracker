@@ -7,6 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#0b1020">
 </head>
 <body>
   <div class="app-shell">
@@ -95,4 +97,13 @@
   <dialog id="task-dialog" class="modal"><form method="dialog"><button class="modal-close" aria-label="Close">×</button></form><div class="section-kicker">TASK DETAILS</div><h2 id="dialog-task-title"></h2><p class="muted" id="dialog-task-meta"></p><label class="field-label" for="task-notes">Notes</label><textarea id="task-notes" rows="5" placeholder="What did you learn? What should you remember?"></textarea><label class="field-label" for="task-link">Useful link</label><input id="task-link" class="text-input" type="url" placeholder="https://…"><div class="modal-actions"><button class="secondary-btn" id="dialog-cancel">Close</button><button class="primary-btn" id="save-task-details">Save notes</button></div></dialog>
   <dialog id="project-dialog" class="modal"><form method="dialog"><button class="modal-close" aria-label="Close">×</button></form><div class="section-kicker">PORTFOLIO</div><h2>Add a project</h2><label class="field-label" for="project-name">Project name</label><input id="project-name" class="text-input" placeholder="e.g. NITW Academic AI Assistant"><label class="field-label" for="project-desc">Short description</label><textarea id="project-desc" rows="3" placeholder="What does it do?"></textarea><label class="field-label" for="project-github">GitHub URL</label><input id="project-github" class="text-input" type="url" placeholder="https://github.com/…"><label class="field-label" for="project-demo">Demo URL</label><input id="project-demo" class="text-input" type="url" placeholder="https://…"><div class="modal-actions"><button class="secondary-btn" id="project-cancel">Cancel</button><button class="primary-btn" id="save-project">Save project</button></div></dialog>
   <script src="data.js"></script><script src="app.js"></script>
+  <script>
+      if ("serviceWorker" in navigator) {
+         window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js")
+         .then(() => console.log("Study Tracker offline support enabled"))
+          .catch(error => console.error("Service Worker error:", error));
+        });
+      }
+</script>
 </body></html>
