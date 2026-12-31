@@ -1,4 +1,4 @@
-const CACHE_NAME = "ai-study-tracker-v1";
+const CACHE_NAME = "ai-study-tracker-v2";
 
 const FILES_TO_CACHE = [
   "./",
@@ -6,8 +6,7 @@ const FILES_TO_CACHE = [
   "./style.css",
   "./app.js",
   "./data.js",
-  "./manifest.webmanifest",
-  "./assets/favicon.svg"
+  "./manifest.webmanifest"
 ];
 
 self.addEventListener("install", event => {
@@ -36,7 +35,6 @@ self.addEventListener("fetch", event => {
   event.respondWith(
     caches.match(event.request).then(cachedResponse => {
       if (cachedResponse) return cachedResponse;
-
       return fetch(event.request);
     })
   );
