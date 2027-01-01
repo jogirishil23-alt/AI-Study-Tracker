@@ -1,4 +1,5 @@
 # Northstar — AI Study Tracker
+# Author - Rishil Jogi
 
 A responsive, offline-first study tracker for the 121-day plan (31 Dec 2026–30 Apr 2027).
 
